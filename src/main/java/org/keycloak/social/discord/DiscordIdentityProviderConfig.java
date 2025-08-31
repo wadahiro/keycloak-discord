@@ -46,14 +46,14 @@ public class DiscordIdentityProviderConfig extends OAuth2IdentityProviderConfig 
     }
 
     public boolean hasAllowedGuilds() {
-        String guilds = getConfig().get("allowedGuilds");
+        final String guilds = getConfig().get("allowedGuilds");
         return guilds != null && !guilds.trim().isEmpty();
     }
 
     public Set<String> getAllowedGuildsAsSet() {
         if (hasAllowedGuilds()) {
-            String guilds = getConfig().get("allowedGuilds");
-            return Arrays.stream(guilds.split(",")).map(x -> x.trim()).collect(Collectors.toSet());
+            final String guilds = getConfig().get("allowedGuilds");
+            return Arrays.stream(guilds.split(",")).map(String::trim).collect(Collectors.toSet());
         }
         return Collections.emptySet();
     }
