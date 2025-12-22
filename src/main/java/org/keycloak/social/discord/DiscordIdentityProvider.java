@@ -131,11 +131,10 @@ public class DiscordIdentityProvider extends AbstractOAuth2IdentityProvider<Disc
             throw new IdentityBrokerException("Could not obtain user profile from discord.", e);
         }
 
-        if (getConfig().hasAllowedGuilds()) {
-            if (!isAllowedGuild(accessToken)) {
-                throw new ErrorPageException(session, Response.Status.FORBIDDEN, Messages.INVALID_REQUESTER);
-            }
+        if (getConfig().hasAllowedGuilds() && !isAllowedGuild(accessToken)) {
+            throw new ErrorPageException(session, Response.Status.FORBIDDEN, Messages.INVALID_REQUESTER);
         }
+
         return extractIdentityFromProfile(null, profile);
     }
 
