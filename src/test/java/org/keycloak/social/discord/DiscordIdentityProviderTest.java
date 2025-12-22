@@ -106,7 +106,7 @@ class DiscordIdentityProviderTest {
 
         BrokeredIdentityContext user = provider.extractIdentityFromProfile(null, profile);
 
-        String expectedURL = "https://cdn.discordapp.com/avatars/80351110224678912/8342729096ea3675442027381ff50dfe.png";
+        String expectedURL = "https://cdn.discordapp.com/avatars/80351110224678912/8342729096ea3675442027381ff50dfe.png?size=256";
         assertEquals(expectedURL, user.getUserAttribute("picture"));
 
     }
@@ -126,7 +126,7 @@ class DiscordIdentityProviderTest {
 
         BrokeredIdentityContext user = provider.extractIdentityFromProfile(null, profile);
 
-        String expectedURL = "https://cdn.discordapp.com/avatars/80351110224678912/a_8342729096ea3675442027381ff50dfe.gif";
+        String expectedURL = "https://cdn.discordapp.com/avatars/80351110224678912/a_8342729096ea3675442027381ff50dfe.gif?size=256";
         assertEquals(expectedURL, user.getUserAttribute("picture"));
 
     }
